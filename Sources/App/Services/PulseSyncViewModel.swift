@@ -91,10 +91,12 @@ public final class PulseSyncViewModel: ObservableObject {
         udpReceiver.start()
         receiver = udpReceiver
 
-        // Detect if the broadcast extension stops unexpectedly without sending a final packet.
+        // Detect if the broadcast extension stops unexpectedly AND keep UDP/audio self-healed.
         watchdogTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 guard let self else { return }
+                self.receiver?.ensureListening()
+                self.updateBackgroundKeeper()
                 self.applySharedState(self.lastState)
             }
         }

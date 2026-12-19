@@ -79,11 +79,12 @@ public final class LocalAudioStateSender {
 }
 
 /// Localhost UDP receiver used by the main PulseSync app to receive live tempo & playback state
-/// from the ReplayKit Broadcast Upload Extension.
+/// from the ReplayKit Broadcast Upload Extension. Automatically restarts if iOS reclaims the socket.
 public final class LocalAudioStateReceiver {
     private let queue = DispatchQueue(label: "com.pulsesync.ipc.receiver", qos: .userInteractive)
     private let decoder = JSONDecoder()
     private var listener: NWListener?
+    private var isRunning = false
     private let port: UInt16
     private let onReceive: (SharedAudioState) -> Void
 
@@ -93,7 +94,35 @@ public final class LocalAudioStateReceiver {
     }
 
     public func start() {
-        stop()
+        queue.async { [weak self] in
+            guard let self else { return }
+            self.isRunning = true
+            self.startListenerLocked()
+        }
+    }
+
+    public func ensureListening() {
+        queue.async { [weak self] in
+            guard let self, self.isRunning else { return }
+            if self.listener == nil || self.listener?.state != .ready {
+                self.startListenerLocked()
+            }
+        }
+    }
+
+    public func stop() {
+        queue.async { [weak self] in
+            guard let self else { return }
+            self.isRunning = false
+            self.listener?.cancel()
+            self.listener = nil
+        }
+    }
+
+    private func startListenerLocked() {
+        listener?.cancel()
+        listener = nil
+
         guard let nwPort = NWEndpoint.Port(rawValue: port) else { return }
         let params = NWParameters.udp
         params.allowLocalEndpointReuse = true
@@ -101,19 +130,26 @@ public final class LocalAudioStateReceiver {
 
         do {
             let newListener = try NWListener(using: params)
+            newListener.stateUpdateHandler = { [weak self] state in
+                guard let self, self.isRunning else { return }
+                if case .failed = state {
+                    self.queue.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+                        guard let self, self.isRunning else { return }
+                        self.startListenerLocked()
+                    }
+                }
+            }
             newListener.newConnectionHandler = { [weak self] connection in
                 self?.handle(connection)
             }
             newListener.start(queue: queue)
             listener = newListener
         } catch {
-            // Listener failed to bind; will stay idle.
+            queue.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+                guard let self, self.isRunning else { return }
+                self.startListenerLocked()
+            }
         }
-    }
-
-    public func stop() {
-        listener?.cancel()
-        listener = nil
     }
 
     private func handle(_ connection: NWConnection) {
