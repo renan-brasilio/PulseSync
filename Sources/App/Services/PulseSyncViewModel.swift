@@ -35,9 +35,16 @@ public final class PulseSyncViewModel: ObservableObject {
     public init() {
         isMIDISourceReady = midiEngine.isReady
 
-        linkEngine.$isEnabled.assign(to: &$isLinkEnabled)
+        linkEngine.$isEnabled
+            .sink { [weak self] enabled in
+                guard let self else { return }
+                self.isLinkEnabled = enabled
+                self.updateBackgroundKeeper()
+            }
+            .store(in: &cancellables)
         linkEngine.$isStartStopSyncEnabled.assign(to: &$isLinkStartStopEnabled)
         linkEngine.$numPeers.assign(to: &$linkPeerCount)
+        updateBackgroundKeeper()
 
         midiEngine.onBeat = { [weak self] in
             Task { @MainActor in
@@ -81,12 +88,7 @@ public final class PulseSyncViewModel: ObservableObject {
         let broadcastAlive = state.isBroadcastActive && age < 4.0
 
         isBroadcastActive = broadcastAlive
-
-        if broadcastAlive {
-            backgroundKeeper.start()
-        } else if !isManualTestMode {
-            backgroundKeeper.stop()
-        }
+        updateBackgroundKeeper()
 
         if isManualTestMode {
             return
@@ -120,6 +122,14 @@ public final class PulseSyncViewModel: ObservableObject {
                 midiEngine.stop()
                 linkEngine.setIsPlaying(false)
             }
+        }
+    }
+
+    private func updateBackgroundKeeper() {
+        if isLinkEnabled || isBroadcastActive || isManualTestMode {
+            backgroundKeeper.start()
+        } else {
+            backgroundKeeper.stop()
         }
     }
 
