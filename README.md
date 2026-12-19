@@ -12,7 +12,7 @@ PulseSyncBroadcast (Broadcast Upload Extension, <15 MB RAM)
   ├── AudioActivityDetector  → Auto-Start / Auto-Pause (RMS dBFS hysteresis)
   └── TempoEstimator (vDSP)  → Real-Time Spectral Flux + Autocorrelation BPM
         │
-        ▼ (App Groups + Darwin Notifications)
+        ▼ (Localhost UDP — works with Free Apple Personal Team, no App Groups needed!)
 PulseSync App (Background Audio Keep-Alive)
   └── MIDIClockEngine        → Virtual CoreMIDI Source ("PulseSync Clock")
                                0xFA Start · 0xF8 Clock (24 PPQN) · 0xFC Stop
@@ -34,8 +34,7 @@ The Metronome by Soundbrenner → Soundbrenner Pulse Wearable (BLE)
    xcodegen generate
    open PulseSync.xcodeproj
    ```
-3. In Xcode, select your **Development Team** under *Signing & Capabilities* for both the `PulseSync` and `PulseSyncBroadcast` targets.
-   - If you change the Bundle ID prefix, make sure the App Group (`group.com.pulsesync.shared`) matches in both `.entitlements` files and `Sources/Shared/PulseSyncConstants.swift`.
+3. In Xcode, select your **Development Team** under *Signing & Capabilities* for both `PulseSync` and `PulseSyncBroadcast` (works with a free Apple Personal Team—no paid developer account or App Groups required).
 4. Build and run `PulseSync` on your physical iPhone.
 
 ### 2. Connect to Soundbrenner (One-Time)

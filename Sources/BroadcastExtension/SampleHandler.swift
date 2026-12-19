@@ -9,7 +9,7 @@ import ReplayKit
 /// extension memory limit and publishes live playback & BPM state to the main PulseSync app
 /// over App Groups + Darwin Notifications.
 final class SampleHandler: RPBroadcastSampleHandler {
-    private let store = AppGroupStore()
+    private let sender = LocalAudioStateSender()
     private let activityDetector = AudioActivityDetector()
     private let tempoEstimator = TempoEstimator()
 
@@ -33,8 +33,7 @@ final class SampleHandler: RPBroadcastSampleHandler {
             sampleRate: 44_100,
             updatedAt: Date().timeIntervalSince1970
         )
-        publish(initial, force: true)
-        DarwinNotificationBridge.shared.post(PulseSyncConstants.broadcastStatusNotification)
+        publish(initial)
     }
 
     override func broadcastPaused() {
@@ -49,7 +48,7 @@ final class SampleHandler: RPBroadcastSampleHandler {
             sampleRate: lastPublishedState.sampleRate,
             updatedAt: Date().timeIntervalSince1970
         )
-        publish(paused, force: true)
+        publish(paused)
     }
 
     override func broadcastResumed() {
@@ -60,8 +59,7 @@ final class SampleHandler: RPBroadcastSampleHandler {
     override func broadcastFinished() {
         activityDetector.reset()
         tempoEstimator.reset()
-        publish(.idle, force: true)
-        DarwinNotificationBridge.shared.post(PulseSyncConstants.broadcastStatusNotification)
+        publish(.idle)
     }
 
     override func processSampleBuffer(_ sampleBuffer: CMSampleBuffer, with sampleBufferType: RPSampleBufferType) {
@@ -99,17 +97,14 @@ final class SampleHandler: RPBroadcastSampleHandler {
                 sampleRate: extracted.sampleRate,
                 updatedAt: now
             )
-            publish(state, force: activity.didStateChange || didBPMChange)
+            publish(state)
         }
     }
 
-    private func publish(_ state: SharedAudioState, force: Bool) {
+    private func publish(_ state: SharedAudioState) {
         lastPublishedState = state
         lastPublishTime = state.updatedAt
-        store.write(state)
-        if force {
-            DarwinNotificationBridge.shared.post(PulseSyncConstants.stateChangedNotification)
-        }
+        sender.send(state)
     }
 
     // MARK: - CMSampleBuffer PCM Extraction

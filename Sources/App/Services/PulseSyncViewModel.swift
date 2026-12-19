@@ -19,10 +19,11 @@ public final class PulseSyncViewModel: ObservableObject {
     @Published public var tempoMultiplier: Double = 1.0 // 0.5, 1.0, or 2.0
     @Published public var beatFlash: Bool = false
 
-    private let store = AppGroupStore()
+    private var receiver: LocalAudioStateReceiver?
     private let midiEngine = MIDIClockEngine()
     private let backgroundKeeper = BackgroundAudioKeeper()
-    private var pollTimer: Timer?
+    private var watchdogTimer: Timer?
+    private var lastState: SharedAudioState = .idle
     private var tapTimestamps: [Date] = []
 
     public init() {
@@ -37,36 +38,35 @@ public final class PulseSyncViewModel: ObservableObject {
             }
         }
 
-        setupObservers()
-        syncFromSharedState()
+        setupReceiver()
     }
 
     deinit {
-        pollTimer?.invalidate()
-        DarwinNotificationBridge.shared.removeObserver(PulseSyncConstants.stateChangedNotification)
-        DarwinNotificationBridge.shared.removeObserver(PulseSyncConstants.broadcastStatusNotification)
+        watchdogTimer?.invalidate()
+        receiver?.stop()
     }
 
-    private func setupObservers() {
-        let onUpdate: () -> Void = { [weak self] in
+    private func setupReceiver() {
+        let udpReceiver = LocalAudioStateReceiver { [weak self] state in
             Task { @MainActor in
-                self?.syncFromSharedState()
+                guard let self else { return }
+                self.lastState = state
+                self.applySharedState(state)
             }
         }
+        udpReceiver.start()
+        receiver = udpReceiver
 
-        DarwinNotificationBridge.shared.observe(PulseSyncConstants.stateChangedNotification, handler: onUpdate)
-        DarwinNotificationBridge.shared.observe(PulseSyncConstants.broadcastStatusNotification, handler: onUpdate)
-
-        // Lightweight periodic refresh for the live level meter and stale-broadcast detection.
-        pollTimer = Timer.scheduledTimer(withTimeInterval: 0.15, repeats: true) { [weak self] _ in
+        // Detect if the broadcast extension stops unexpectedly without sending a final packet.
+        watchdogTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
             Task { @MainActor in
-                self?.syncFromSharedState()
+                guard let self else { return }
+                self.applySharedState(self.lastState)
             }
         }
     }
 
-    private func syncFromSharedState() {
-        let state = store.read()
+    private func applySharedState(_ state: SharedAudioState) {
         let age = Date().timeIntervalSince1970 - state.updatedAt
         let broadcastAlive = state.isBroadcastActive && age < 4.0
 
@@ -121,7 +121,7 @@ public final class PulseSyncViewModel: ObservableObject {
         } else {
             isMIDIRunning = false
             midiEngine.stop()
-            syncFromSharedState()
+            applySharedState(lastState)
         }
     }
 
@@ -161,7 +161,7 @@ public final class PulseSyncViewModel: ObservableObject {
         isBPMLocked.toggle()
         if !isBPMLocked {
             tempoMultiplier = 1.0
-            syncFromSharedState()
+            applySharedState(lastState)
         }
     }
 

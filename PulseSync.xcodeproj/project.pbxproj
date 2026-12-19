@@ -74,12 +74,10 @@
 		69281D0BA5AE70AF8F1C28FF /* MIDIClockEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIDIClockEngine.swift; sourceTree = "<group>"; };
 		83A8D99AFC37EC2C2F641400 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		88AE2AE1A5F310BCCCB547A5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		8D713939F5E3EE133A2E741A /* PulseSyncBroadcast.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PulseSyncBroadcast.entitlements; sourceTree = "<group>"; };
 		B8C7EC2036A93E9CD0D3BAAA /* SharedAudioState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedAudioState.swift; sourceTree = "<group>"; };
 		D531E5318A33500B2C41B6DA /* TempoEstimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempoEstimator.swift; sourceTree = "<group>"; };
 		DEEE24EECD22C4808408913D /* AudioActivityDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioActivityDetectorTests.swift; sourceTree = "<group>"; };
 		E835AA0DB9D575C36EE3CA76 /* AudioActivityDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioActivityDetector.swift; sourceTree = "<group>"; };
-		EA58794B1287B72CD11993CC /* PulseSync.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PulseSync.entitlements; sourceTree = "<group>"; };
 		FE75A9F9F43DC091E51C0DB3 /* PulseSyncApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulseSyncApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -106,7 +104,6 @@
 			isa = PBXGroup;
 			children = (
 				83A8D99AFC37EC2C2F641400 /* Info.plist */,
-				8D713939F5E3EE133A2E741A /* PulseSyncBroadcast.entitlements */,
 				29D805EDE57CDE94D7DBCDB8 /* SampleHandler.swift */,
 			);
 			path = BroadcastExtension;
@@ -135,7 +132,6 @@
 			isa = PBXGroup;
 			children = (
 				88AE2AE1A5F310BCCCB547A5 /* Info.plist */,
-				EA58794B1287B72CD11993CC /* PulseSync.entitlements */,
 				FE75A9F9F43DC091E51C0DB3 /* PulseSyncApp.swift */,
 				E0715D59D81DBF0C2F99A837 /* Services */,
 				C3A028FB03820E85341FCB09 /* Views */,
@@ -249,6 +245,18 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					74A632CD8C212B439FE6C72F = {
+						DevelopmentTeam = JSVWL7CH84;
+						ProvisioningStyle = Automatic;
+					};
+					7AE3BEB56C450274CEF6F849 = {
+						DevelopmentTeam = JSVWL7CH84;
+						ProvisioningStyle = Automatic;
+					};
+					7F7A30E48FF5737F72E23B35 = {
+						DevelopmentTeam = JSVWL7CH84;
+						ProvisioningStyle = Automatic;
+					};
 				};
 			};
 			buildConfigurationList = 70069596108D9300FF54596C /* Build configuration list for PBXProject "PulseSync" */;
@@ -338,7 +346,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.pulsesync.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.renanbrasilio.pulsesync.tests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PulseSync.app/PulseSync";
@@ -378,9 +386,11 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = JSVWL7CH84;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -438,9 +448,11 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = JSVWL7CH84;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -476,7 +488,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Sources/App/PulseSync.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/App/Info.plist;
@@ -484,7 +495,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.pulsesync.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.renanbrasilio.pulsesync;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -493,7 +504,6 @@
 		90022922C156643573B9EBBE /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Sources/BroadcastExtension/PulseSyncBroadcast.entitlements;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/BroadcastExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -501,7 +511,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.pulsesync.app.broadcast;
+				PRODUCT_BUNDLE_IDENTIFIER = com.renanbrasilio.pulsesync.broadcast;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -511,7 +521,6 @@
 		AD22FE7C39A53352B59864E2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Sources/BroadcastExtension/PulseSyncBroadcast.entitlements;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/BroadcastExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -519,7 +528,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.pulsesync.app.broadcast;
+				PRODUCT_BUNDLE_IDENTIFIER = com.renanbrasilio.pulsesync.broadcast;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -530,7 +539,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Sources/App/PulseSync.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/App/Info.plist;
@@ -538,7 +546,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.pulsesync.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.renanbrasilio.pulsesync;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -554,7 +562,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.pulsesync.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.renanbrasilio.pulsesync.tests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PulseSync.app/PulseSync";

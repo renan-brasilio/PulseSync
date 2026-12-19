@@ -1,7 +1,9 @@
+import Darwin
 import Foundation
+import Network
 
-/// Snapshot of system audio playback & tempo state passed from the ReplayKit Broadcast Extension
-/// to the main PulseSync app over the shared App Group container.
+/// Snapshot of system audio playback & tempo state sent from the ReplayKit Broadcast Extension
+/// to the main PulseSync app over localhost UDP (`127.0.0.1`).
 public struct SharedAudioState: Codable, Equatable, Sendable {
     public var isBroadcastActive: Bool
     public var isAudioPlaying: Bool
@@ -32,97 +34,104 @@ public struct SharedAudioState: Codable, Equatable, Sendable {
     public static let idle = SharedAudioState()
 }
 
-/// Lightweight cross-process persistence using App Group `UserDefaults`.
-public final class AppGroupStore {
-    private let defaults: UserDefaults?
+/// Ultra-lightweight POSIX UDP sender used inside the ReplayKit Broadcast Upload Extension.
+/// Uses localhost (`127.0.0.1`) so no App Groups entitlement or paid Apple Developer account is needed.
+public final class LocalAudioStateSender {
+    private let sockFD: Int32
+    private var addr: sockaddr_in
     private let encoder = JSONEncoder()
-    private let decoder = JSONDecoder()
 
-    public init(suiteName: String = PulseSyncConstants.appGroupIdentifier) {
-        self.defaults = UserDefaults(suiteName: suiteName)
+    public init(port: UInt16 = PulseSyncConstants.ipcPort) {
+        self.sockFD = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP)
+        var address = sockaddr_in()
+        address.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
+        address.sin_family = sa_family_t(AF_INET)
+        address.sin_port = port.bigEndian
+        address.sin_addr.s_addr = inet_addr("127.0.0.1")
+        self.addr = address
     }
 
-    public func write(_ state: SharedAudioState) {
-        guard let data = try? encoder.encode(state) else { return }
-        defaults?.set(data, forKey: PulseSyncConstants.audioStateKey)
-    }
-
-    public func read() -> SharedAudioState {
-        guard
-            let data = defaults?.data(forKey: PulseSyncConstants.audioStateKey),
-            let state = try? decoder.decode(SharedAudioState.self, from: data)
-        else {
-            return .idle
+    deinit {
+        if sockFD >= 0 {
+            close(sockFD)
         }
-        return state
+    }
+
+    public func send(_ state: SharedAudioState) {
+        guard sockFD >= 0, let data = try? encoder.encode(state) else { return }
+        var target = addr
+        data.withUnsafeBytes { rawBuffer in
+            guard let baseAddress = rawBuffer.baseAddress else { return }
+            withUnsafePointer(to: &target) { ptr in
+                ptr.withMemoryRebound(to: sockaddr.self, capacity: 1) { sockAddrPtr in
+                    _ = sendto(
+                        sockFD,
+                        baseAddress,
+                        data.count,
+                        0,
+                        sockAddrPtr,
+                        socklen_t(MemoryLayout<sockaddr_in>.size)
+                    )
+                }
+            }
+        }
     }
 }
 
-/// Thin wrapper over `CFNotificationCenterGetDarwinNotifyCenter` for low-latency IPC
-/// between the ReplayKit Broadcast Upload Extension and the main iOS app.
-public final class DarwinNotificationBridge {
-    public static let shared = DarwinNotificationBridge()
+/// Localhost UDP receiver used by the main PulseSync app to receive live tempo & playback state
+/// from the ReplayKit Broadcast Upload Extension.
+public final class LocalAudioStateReceiver {
+    private let queue = DispatchQueue(label: "com.pulsesync.ipc.receiver", qos: .userInteractive)
+    private let decoder = JSONDecoder()
+    private var listener: NWListener?
+    private let port: UInt16
+    private let onReceive: (SharedAudioState) -> Void
 
-    private let lock = NSLock()
-    private var handlers: [String: () -> Void] = [:]
-
-    private init() {}
-
-    public func post(_ name: String) {
-        let center = CFNotificationCenterGetDarwinNotifyCenter()
-        CFNotificationCenterPostNotification(
-            center,
-            CFNotificationName(name as CFString),
-            nil,
-            nil,
-            true
-        )
+    public init(port: UInt16 = PulseSyncConstants.ipcPort, onReceive: @escaping (SharedAudioState) -> Void) {
+        self.port = port
+        self.onReceive = onReceive
     }
 
-    public func observe(_ name: String, handler: @escaping () -> Void) {
-        lock.lock()
-        let alreadyRegistered = handlers[name] != nil
-        handlers[name] = handler
-        lock.unlock()
+    public func start() {
+        stop()
+        guard let nwPort = NWEndpoint.Port(rawValue: port) else { return }
+        let params = NWParameters.udp
+        params.allowLocalEndpointReuse = true
+        params.requiredLocalEndpoint = NWEndpoint.hostPort(host: .ipv4(.loopback), port: nwPort)
 
-        guard !alreadyRegistered else { return }
-
-        let center = CFNotificationCenterGetDarwinNotifyCenter()
-        let observer = Unmanaged.passUnretained(self).toOpaque()
-        CFNotificationCenterAddObserver(
-            center,
-            observer,
-            { _, observer, cfName, _, _ in
-                guard let observer, let cfName else { return }
-                let bridge = Unmanaged<DarwinNotificationBridge>.fromOpaque(observer).takeUnretainedValue()
-                let key = cfName.rawValue as String
-                bridge.dispatch(key)
-            },
-            name as CFString,
-            nil,
-            .deliverImmediately
-        )
+        do {
+            let newListener = try NWListener(using: params)
+            newListener.newConnectionHandler = { [weak self] connection in
+                self?.handle(connection)
+            }
+            newListener.start(queue: queue)
+            listener = newListener
+        } catch {
+            // Listener failed to bind; will stay idle.
+        }
     }
 
-    public func removeObserver(_ name: String) {
-        lock.lock()
-        handlers.removeValue(forKey: name)
-        lock.unlock()
-
-        let center = CFNotificationCenterGetDarwinNotifyCenter()
-        let observer = Unmanaged.passUnretained(self).toOpaque()
-        CFNotificationCenterRemoveObserver(
-            center,
-            observer,
-            CFNotificationName(name as CFString),
-            nil
-        )
+    public func stop() {
+        listener?.cancel()
+        listener = nil
     }
 
-    private func dispatch(_ name: String) {
-        lock.lock()
-        let handler = handlers[name]
-        lock.unlock()
-        handler?()
+    private func handle(_ connection: NWConnection) {
+        connection.start(queue: queue)
+        receiveNext(on: connection)
+    }
+
+    private func receiveNext(on connection: NWConnection) {
+        connection.receiveMessage { [weak self] content, _, _, error in
+            guard let self else { return }
+            if let data = content, let state = try? self.decoder.decode(SharedAudioState.self, from: data) {
+                self.onReceive(state)
+            }
+            if error == nil {
+                self.receiveNext(on: connection)
+            } else {
+                connection.cancel()
+            }
+        }
     }
 }
