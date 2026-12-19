@@ -13,6 +13,7 @@
 		3804B0B99318EFC73B406ABE /* SharedAudioState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C7EC2036A93E9CD0D3BAAA /* SharedAudioState.swift */; };
 		3906DFD3AD4D18E58D6A89D6 /* LinkKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A5235393BD0EAD4EC1B2D66 /* LinkKit.xcframework */; };
 		4DE16C02A625F9B849D3AE54 /* BackgroundAudioKeeper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 301438AE88FC44929AD37D00 /* BackgroundAudioKeeper.swift */; };
+		55E3B963F21115C2D41273D6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6721746FFC13D58D32BD8FC9 /* Assets.xcassets */; };
 		609FDBAF7E9B0478DCA4455F /* TempoEstimatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D044FD4030B67D808F21B2E /* TempoEstimatorTests.swift */; };
 		63330F629DBB97699904741F /* MIDIClockEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69281D0BA5AE70AF8F1C28FF /* MIDIClockEngine.swift */; };
 		6ACEDDE2B80778C213A41520 /* SharedAudioState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C7EC2036A93E9CD0D3BAAA /* SharedAudioState.swift */; };
@@ -77,6 +78,7 @@
 		347A527DE81C1E8A76BAD5AF /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		56AB940D87681238FBB7C661 /* PulseSyncConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulseSyncConstants.swift; sourceTree = "<group>"; };
 		6376F1D1F82631675157A8BA /* SetupGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupGuideView.swift; sourceTree = "<group>"; };
+		6721746FFC13D58D32BD8FC9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		69281D0BA5AE70AF8F1C28FF /* MIDIClockEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIDIClockEngine.swift; sourceTree = "<group>"; };
 		83A8D99AFC37EC2C2F641400 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		866F4040494F1E542FBBDE06 /* LinkSettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkSettingsSheet.swift; sourceTree = "<group>"; };
@@ -151,6 +153,7 @@
 		91F0CE0EA7C5BB8CEE2B33AB /* App */ = {
 			isa = PBXGroup;
 			children = (
+				6721746FFC13D58D32BD8FC9 /* Assets.xcassets */,
 				88AE2AE1A5F310BCCCB547A5 /* Info.plist */,
 				D63EDD6A02EB104E38653120 /* PulseSync-Bridging-Header.h */,
 				FE75A9F9F43DC091E51C0DB3 /* PulseSyncApp.swift */,
@@ -328,6 +331,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				55E3B963F21115C2D41273D6 /* Assets.xcassets in Resources */,
 				C2A5D3C74DBE23E6A959EA21 /* LinkKitResources.bundle in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
