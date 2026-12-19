@@ -15,51 +15,68 @@ final class SampleHandler: RPBroadcastSampleHandler {
 
     private var lastPublishedState = SharedAudioState.idle
     private var lastPublishTime: TimeInterval = 0
+    private var lastAudioBufferTime: TimeInterval = 0
     private var lastKnownBPM: Double = 0
     private var lastConfidence: Double = 0
+    private let stateQueue = DispatchQueue(label: "com.pulsesync.broadcast.state")
+    private var silenceTimer: DispatchSourceTimer?
 
     override func broadcastStarted(withSetupInfo setupInfo: [String: NSObject]?) {
-        activityDetector.reset()
-        tempoEstimator.reset()
-        lastKnownBPM = 0
-        lastConfidence = 0
+        stateQueue.async { [weak self] in
+            guard let self else { return }
+            self.activityDetector.reset()
+            self.tempoEstimator.reset()
+            self.lastKnownBPM = 0
+            self.lastConfidence = 0
+            self.lastAudioBufferTime = 0
 
-        let initial = SharedAudioState(
-            isBroadcastActive: true,
-            isAudioPlaying: false,
-            detectedBPM: 0,
-            confidence: 0,
-            levelDb: -80,
-            sampleRate: 44_100,
-            updatedAt: Date().timeIntervalSince1970
-        )
-        publish(initial)
+            let initial = SharedAudioState(
+                isBroadcastActive: true,
+                isAudioPlaying: false,
+                detectedBPM: 0,
+                confidence: 0,
+                levelDb: -80,
+                sampleRate: 44_100,
+                updatedAt: Date().timeIntervalSince1970
+            )
+            self.publish(initial)
+            self.startSilenceWatchdog()
+        }
     }
 
     override func broadcastPaused() {
-        activityDetector.reset()
-        tempoEstimator.reset()
-        let paused = SharedAudioState(
-            isBroadcastActive: true,
-            isAudioPlaying: false,
-            detectedBPM: lastKnownBPM,
-            confidence: 0,
-            levelDb: -80,
-            sampleRate: lastPublishedState.sampleRate,
-            updatedAt: Date().timeIntervalSince1970
-        )
-        publish(paused)
+        stateQueue.async { [weak self] in
+            guard let self else { return }
+            self.activityDetector.reset()
+            self.tempoEstimator.reset()
+            let paused = SharedAudioState(
+                isBroadcastActive: true,
+                isAudioPlaying: false,
+                detectedBPM: self.lastKnownBPM,
+                confidence: 0,
+                levelDb: -80,
+                sampleRate: self.lastPublishedState.sampleRate,
+                updatedAt: Date().timeIntervalSince1970
+            )
+            self.publish(paused)
+        }
     }
 
     override func broadcastResumed() {
-        activityDetector.reset()
-        tempoEstimator.reset()
+        stateQueue.async { [weak self] in
+            guard let self else { return }
+            self.activityDetector.reset()
+            self.tempoEstimator.reset()
+        }
     }
 
     override func broadcastFinished() {
-        activityDetector.reset()
-        tempoEstimator.reset()
-        publish(.idle)
+        stateQueue.sync {
+            self.stopSilenceWatchdog()
+            self.activityDetector.reset()
+            self.tempoEstimator.reset()
+            self.publish(.idle)
+        }
     }
 
     override func processSampleBuffer(_ sampleBuffer: CMSampleBuffer, with sampleBufferType: RPSampleBufferType) {
@@ -67,38 +84,88 @@ final class SampleHandler: RPBroadcastSampleHandler {
         guard sampleBufferType == .audioApp else { return }
         guard let extracted = extractMonoFloatSamples(from: sampleBuffer) else { return }
 
-        let activity = activityDetector.process(samples: extracted.samples, sampleRate: extracted.sampleRate)
+        stateQueue.async { [weak self] in
+            guard let self else { return }
+            let now = Date().timeIntervalSince1970
+            self.lastAudioBufferTime = now
 
-        var didBPMChange = false
-        if activity.isPlaying {
-            if let estimate = tempoEstimator.process(samples: extracted.samples, sampleRate: extracted.sampleRate) {
-                if abs(estimate.bpm - lastKnownBPM) >= 0.5 || abs(estimate.confidence - lastConfidence) >= 0.15 {
-                    lastKnownBPM = estimate.bpm
-                    lastConfidence = estimate.confidence
-                    didBPMChange = true
+            let activity = self.activityDetector.process(samples: extracted.samples, sampleRate: extracted.sampleRate)
+
+            var didBPMChange = false
+            if activity.isPlaying {
+                if let estimate = self.tempoEstimator.process(samples: extracted.samples, sampleRate: extracted.sampleRate) {
+                    if abs(estimate.bpm - self.lastKnownBPM) >= 0.5 || abs(estimate.confidence - self.lastConfidence) >= 0.15 {
+                        self.lastKnownBPM = estimate.bpm
+                        self.lastConfidence = estimate.confidence
+                        didBPMChange = true
+                    }
                 }
+            } else if activity.didStateChange {
+                // Reset tempo history on pause so the next song locks onto its tempo quickly.
+                self.tempoEstimator.reset()
+                self.lastConfidence = 0
             }
-        } else if activity.didStateChange {
-            // Reset tempo history on pause so the next song locks onto its tempo quickly.
-            tempoEstimator.reset()
-            lastConfidence = 0
-        }
 
-        let now = Date().timeIntervalSince1970
-        let shouldThrottlePublish = (now - lastPublishTime) >= 0.12 // ~8 Hz meter updates
+            let shouldThrottlePublish = (now - self.lastPublishTime) >= 0.12 // ~8 Hz meter updates
 
-        if activity.didStateChange || didBPMChange || shouldThrottlePublish {
-            let state = SharedAudioState(
-                isBroadcastActive: true,
-                isAudioPlaying: activity.isPlaying,
-                detectedBPM: lastKnownBPM,
-                confidence: lastConfidence,
-                levelDb: activity.levelDb,
-                sampleRate: extracted.sampleRate,
-                updatedAt: now
-            )
-            publish(state)
+            if activity.didStateChange || didBPMChange || shouldThrottlePublish {
+                let state = SharedAudioState(
+                    isBroadcastActive: true,
+                    isAudioPlaying: activity.isPlaying,
+                    detectedBPM: self.lastKnownBPM,
+                    confidence: self.lastConfidence,
+                    levelDb: activity.levelDb,
+                    sampleRate: extracted.sampleRate,
+                    updatedAt: now
+                )
+                self.publish(state)
+            }
         }
+    }
+
+    /// iOS ReplayKit stops delivering `.audioApp` buffers completely when Spotify/YouTube pauses.
+    /// This timer detects the buffer gap within ~0.45s to trigger Auto-Pause and keeps a heartbeat
+    /// alive so the main app knows system audio capture is still active.
+    private func startSilenceWatchdog() {
+        stopSilenceWatchdog()
+        let timer = DispatchSource.makeTimerSource(queue: stateQueue)
+        timer.schedule(deadline: .now() + 0.15, repeating: 0.15)
+        timer.setEventHandler { [weak self] in
+            guard let self else { return }
+            let now = Date().timeIntervalSince1970
+            let gap = now - self.lastAudioBufferTime
+
+            if self.lastPublishedState.isAudioPlaying && gap >= 0.45 {
+                self.activityDetector.reset()
+                self.tempoEstimator.reset()
+                self.lastConfidence = 0
+                let paused = SharedAudioState(
+                    isBroadcastActive: true,
+                    isAudioPlaying: false,
+                    detectedBPM: self.lastKnownBPM,
+                    confidence: 0,
+                    levelDb: -80,
+                    sampleRate: self.lastPublishedState.sampleRate,
+                    updatedAt: now
+                )
+                self.publish(paused)
+            } else if !self.lastPublishedState.isAudioPlaying && (now - self.lastPublishTime) >= 1.0 {
+                // Keep-alive heartbeat while paused so Audio Sync stays green/orange in the main app.
+                var heartbeat = self.lastPublishedState
+                heartbeat.isBroadcastActive = true
+                heartbeat.isAudioPlaying = false
+                heartbeat.levelDb = -80
+                heartbeat.updatedAt = now
+                self.publish(heartbeat)
+            }
+        }
+        timer.resume()
+        silenceTimer = timer
+    }
+
+    private func stopSilenceWatchdog() {
+        silenceTimer?.cancel()
+        silenceTimer = nil
     }
 
     private func publish(_ state: SharedAudioState) {
