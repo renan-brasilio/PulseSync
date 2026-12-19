@@ -36,7 +36,11 @@ public final class AbletonLinkEngine: ObservableObject {
             let clamped = min(max(bpm, 20.0), 300.0)
             ABLLinkSetTempo(state, clamped, now)
         }
-        ABLLinkSetIsPlaying(state, playing, now)
+        if playing {
+            ABLLinkSetIsPlayingAndRequestBeatAtTime(state, true, now, 0.0, 4.0)
+        } else {
+            ABLLinkSetIsPlaying(state, false, now)
+        }
         ABLLinkCommitAppSessionState(linkRef, state)
     }
 

@@ -61,6 +61,7 @@ struct ContentView: View {
             } label: {
                 let linkLabel: String = {
                     if !viewModel.isLinkEnabled { return "Link Off" }
+                    if !viewModel.isLinkStartStopEnabled { return "Link · Start/Stop Off" }
                     if viewModel.linkPeerCount > 0 {
                         return "Link · \(viewModel.linkPeerCount)"
                     }
@@ -68,6 +69,7 @@ struct ContentView: View {
                 }()
                 let linkColor: Color = {
                     if !viewModel.isLinkEnabled { return .red }
+                    if !viewModel.isLinkStartStopEnabled { return .yellow }
                     return viewModel.linkPeerCount > 0 ? .green : .yellow
                 }()
                 statusPill(label: linkLabel, color: linkColor)

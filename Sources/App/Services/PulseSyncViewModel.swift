@@ -42,8 +42,25 @@ public final class PulseSyncViewModel: ObservableObject {
                 self.updateBackgroundKeeper()
             }
             .store(in: &cancellables)
-        linkEngine.$isStartStopSyncEnabled.assign(to: &$isLinkStartStopEnabled)
-        linkEngine.$numPeers.assign(to: &$linkPeerCount)
+        linkEngine.$isStartStopSyncEnabled
+            .sink { [weak self] enabled in
+                guard let self else { return }
+                self.isLinkStartStopEnabled = enabled
+                if enabled && self.isMIDIRunning {
+                    self.linkEngine.setIsPlaying(true, bpm: self.activeBPM)
+                }
+            }
+            .store(in: &cancellables)
+        linkEngine.$numPeers
+            .sink { [weak self] peers in
+                guard let self else { return }
+                let previous = self.linkPeerCount
+                self.linkPeerCount = peers
+                if peers > previous && self.isMIDIRunning {
+                    self.linkEngine.setIsPlaying(true, bpm: self.activeBPM)
+                }
+            }
+            .store(in: &cancellables)
         updateBackgroundKeeper()
 
         midiEngine.onBeat = { [weak self] in
