@@ -12,13 +12,16 @@ struct SetupGuideView: View {
 
                     stepCard(
                         number: "1",
-                        title: "Enable MIDI Sync in Soundbrenner",
+                        title: "Enable Ableton Link in Both Apps",
                         details: """
-                        Open "The Metronome by Soundbrenner" on this iPhone:
-                        • Pair your Soundbrenner Pulse wearable inside the app.
-                        • Go to Settings → MIDI → MIDI Sync.
-                        • Enable MIDI Clock Receive and select "\(PulseSyncConstants.midiSourceName)".
-                        • Leave Soundbrenner running in the background.
+                        In "The Metronome by Soundbrenner":
+                        • Pair your Soundbrenner Pulse wearable.
+                        • Go to Settings → Ableton Link → turn Ableton Link ON (and Start/Stop Sync ON).
+
+                        In PulseSync:
+                        • Tap the "Link" pill at the top-left of the screen.
+                        • Turn Ableton Link ON and Sync Start/Stop ON.
+                        • The pill will turn green ("Link · 1") once connected!
                         """
                     )
 

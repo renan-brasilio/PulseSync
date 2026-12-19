@@ -1,0 +1,35 @@
+// Copyright: 2020, Ableton AG, Berlin. All rights reserved.
+
+"DescriptionLong" = "Link le permite reproducir de forma sincronizada con otros colegas que tengan habilitado Link y que estén en la misma red.\n \nPara crear o unirse a una sesión, active Link.";
+"LinkHyperlink" = "Aprenda más en ";
+
+"Browsing" = "Buscando colegas...";
+
+"InAppNotificationTitle" = "Notificaciones dentro de la aplicación";
+"InAppNotificationSubtitle" = "Se le notificará cuando los colegas se unan o se vayan";
+
+"SyncStartStopTitle" = "Iniciar/detener sincronización";
+"SyncStartStopSubtitle" = "Enviar y escuchar comandos de Iniciar/Detener";
+
+"ModeTitle" = "Modo";
+"ModeSubtitle" = "Elija qué sincronizar con otros colegas";
+"ModeInfo" = "Si se selecciona Iniciar/Detener, los comandos de inicio y detención se sincronizarán con todos los colegas que también tengan habilitado Iniciar/Detener. Arreglo comparte además la posición del arreglo.";
+"ModeTempoOnly" = "Solo tempo";
+"ModeStartStop" = "Iniciar/Detener";
+"ModeArrangement" = "Arreglo";
+
+"EnableLinkAudioTitle" = "Compartir audio";
+"EnableLinkAudioSubtitle" = "Comparta audio con colegas de Link";
+
+"PeerNameTitle" = "Nombre del colega";
+"PeerNameSubtitle" = "Otros colegas de Link ven ese nombre";
+
+"ConnectedPeersSectionTitle" = "COLEGAS CONECTADOS";
+
+"PeersConnectedZero" = "No hay colegas conectados";
+"PeersConnectedOne" = "Conectado a 1 colega";
+"PeersConnectedMany" = "Conectado a %zu colegas";
+
+"LinkZero" = "Sin Links";
+"LinkOne" = "1 Link";
+"LinkOther" = "%u Links";

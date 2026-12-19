@@ -11,6 +11,7 @@
 		1AF72BFA02B211D05B1B7970 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 347A527DE81C1E8A76BAD5AF /* ContentView.swift */; };
 		2425183A0576436405320FE4 /* SetupGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6376F1D1F82631675157A8BA /* SetupGuideView.swift */; };
 		3804B0B99318EFC73B406ABE /* SharedAudioState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C7EC2036A93E9CD0D3BAAA /* SharedAudioState.swift */; };
+		3906DFD3AD4D18E58D6A89D6 /* LinkKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A5235393BD0EAD4EC1B2D66 /* LinkKit.xcframework */; };
 		4DE16C02A625F9B849D3AE54 /* BackgroundAudioKeeper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 301438AE88FC44929AD37D00 /* BackgroundAudioKeeper.swift */; };
 		609FDBAF7E9B0478DCA4455F /* TempoEstimatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D044FD4030B67D808F21B2E /* TempoEstimatorTests.swift */; };
 		63330F629DBB97699904741F /* MIDIClockEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69281D0BA5AE70AF8F1C28FF /* MIDIClockEngine.swift */; };
@@ -21,11 +22,14 @@
 		84A3539FFD7B9CD9010842DB /* AudioActivityDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEE24EECD22C4808408913D /* AudioActivityDetectorTests.swift */; };
 		9C739A7BC04BCEC661837556 /* PulseSyncConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56AB940D87681238FBB7C661 /* PulseSyncConstants.swift */; };
 		A7F5CDE612140CC9A6D584CC /* TempoEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D531E5318A33500B2C41B6DA /* TempoEstimator.swift */; };
+		A9AAAC586B30C4FCBC6CDD86 /* AbletonLinkEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100C07FC9F42A4FE72E01692 /* AbletonLinkEngine.swift */; };
 		AB92F272954D8061819BD982 /* TempoEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D531E5318A33500B2C41B6DA /* TempoEstimator.swift */; };
 		B7B6B35AB3F5934B44BAC533 /* AudioActivityDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = E835AA0DB9D575C36EE3CA76 /* AudioActivityDetector.swift */; };
 		B8D21A61132BE1DFFD6ECC8A /* PulseSyncViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B09C5D6A0C338BA7CAADE95 /* PulseSyncViewModel.swift */; };
+		C2A5D3C74DBE23E6A959EA21 /* LinkKitResources.bundle in Resources */ = {isa = PBXBuildFile; fileRef = BE8F3AA016CDE0507E09A706 /* LinkKitResources.bundle */; };
 		E966C618F5EFAA4C695082CF /* PulseSyncApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE75A9F9F43DC091E51C0DB3 /* PulseSyncApp.swift */; };
 		F2B400E62EF471020D8CAA6C /* BroadcastPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23F753357D0C20DF7F280451 /* BroadcastPickerView.swift */; };
+		F6E805E97B8971FC8D674B9D /* LinkSettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 866F4040494F1E542FBBDE06 /* LinkSettingsSheet.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -62,7 +66,9 @@
 /* Begin PBXFileReference section */
 		0265B9A3BC4BCB17257FD384 /* PulseSyncBroadcast.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PulseSyncBroadcast.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		0B09C5D6A0C338BA7CAADE95 /* PulseSyncViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulseSyncViewModel.swift; sourceTree = "<group>"; };
+		100C07FC9F42A4FE72E01692 /* AbletonLinkEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AbletonLinkEngine.swift; sourceTree = "<group>"; };
 		18B47956AD37241CB233C907 /* PulseSyncTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PulseSyncTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A5235393BD0EAD4EC1B2D66 /* LinkKit.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = LinkKit.xcframework; path = Frameworks/LinkKit.xcframework; sourceTree = "<group>"; };
 		1D044FD4030B67D808F21B2E /* TempoEstimatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempoEstimatorTests.swift; sourceTree = "<group>"; };
 		23F753357D0C20DF7F280451 /* BroadcastPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BroadcastPickerView.swift; sourceTree = "<group>"; };
 		272332CE8632EF18B7CB56A4 /* PulseSync.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PulseSync.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -73,13 +79,27 @@
 		6376F1D1F82631675157A8BA /* SetupGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupGuideView.swift; sourceTree = "<group>"; };
 		69281D0BA5AE70AF8F1C28FF /* MIDIClockEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIDIClockEngine.swift; sourceTree = "<group>"; };
 		83A8D99AFC37EC2C2F641400 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		866F4040494F1E542FBBDE06 /* LinkSettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkSettingsSheet.swift; sourceTree = "<group>"; };
 		88AE2AE1A5F310BCCCB547A5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		B8C7EC2036A93E9CD0D3BAAA /* SharedAudioState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedAudioState.swift; sourceTree = "<group>"; };
+		BE8F3AA016CDE0507E09A706 /* LinkKitResources.bundle */ = {isa = PBXFileReference; lastKnownFileType = wrapper.cfbundle; path = LinkKitResources.bundle; sourceTree = "<group>"; };
 		D531E5318A33500B2C41B6DA /* TempoEstimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempoEstimator.swift; sourceTree = "<group>"; };
+		D63EDD6A02EB104E38653120 /* PulseSync-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "PulseSync-Bridging-Header.h"; sourceTree = "<group>"; };
 		DEEE24EECD22C4808408913D /* AudioActivityDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioActivityDetectorTests.swift; sourceTree = "<group>"; };
 		E835AA0DB9D575C36EE3CA76 /* AudioActivityDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioActivityDetector.swift; sourceTree = "<group>"; };
 		FE75A9F9F43DC091E51C0DB3 /* PulseSyncApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulseSyncApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		10B32F0937821F8E5FE5CE14 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3906DFD3AD4D18E58D6A89D6 /* LinkKit.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		00E63086FD5FFAB33AF236C0 /* Products */ = {
@@ -132,6 +152,7 @@
 			isa = PBXGroup;
 			children = (
 				88AE2AE1A5F310BCCCB547A5 /* Info.plist */,
+				D63EDD6A02EB104E38653120 /* PulseSync-Bridging-Header.h */,
 				FE75A9F9F43DC091E51C0DB3 /* PulseSyncApp.swift */,
 				E0715D59D81DBF0C2F99A837 /* Services */,
 				C3A028FB03820E85341FCB09 /* Views */,
@@ -139,11 +160,28 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		A3FD7A68A8294A63D0531A70 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1A5235393BD0EAD4EC1B2D66 /* LinkKit.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		AAF4715E7DF6CEE138690B1D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				BE8F3AA016CDE0507E09A706 /* LinkKitResources.bundle */,
+			);
+			path = Frameworks;
+			sourceTree = "<group>";
+		};
 		C3A028FB03820E85341FCB09 /* Views */ = {
 			isa = PBXGroup;
 			children = (
 				23F753357D0C20DF7F280451 /* BroadcastPickerView.swift */,
 				347A527DE81C1E8A76BAD5AF /* ContentView.swift */,
+				866F4040494F1E542FBBDE06 /* LinkSettingsSheet.swift */,
 				6376F1D1F82631675157A8BA /* SetupGuideView.swift */,
 			);
 			path = Views;
@@ -152,8 +190,10 @@
 		CC67F18672B4D26336B64B52 = {
 			isa = PBXGroup;
 			children = (
+				AAF4715E7DF6CEE138690B1D /* Frameworks */,
 				648B9792A629F305D0CA2945 /* Sources */,
 				00F3B09290551A6BFB3AD4DD /* Tests */,
+				A3FD7A68A8294A63D0531A70 /* Frameworks */,
 				00E63086FD5FFAB33AF236C0 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -172,6 +212,7 @@
 		E0715D59D81DBF0C2F99A837 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				100C07FC9F42A4FE72E01692 /* AbletonLinkEngine.swift */,
 				301438AE88FC44929AD37D00 /* BackgroundAudioKeeper.swift */,
 				69281D0BA5AE70AF8F1C28FF /* MIDIClockEngine.swift */,
 				0B09C5D6A0C338BA7CAADE95 /* PulseSyncViewModel.swift */,
@@ -187,6 +228,8 @@
 			buildConfigurationList = 9F17EBBD014391EE0D09764A /* Build configuration list for PBXNativeTarget "PulseSync" */;
 			buildPhases = (
 				EEAF4C435B4FB6042E537328 /* Sources */,
+				C1F5B0EE3554EF01C27775C8 /* Resources */,
+				10B32F0937821F8E5FE5CE14 /* Frameworks */,
 				F567AFB394125B89B9576FD7 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -280,6 +323,17 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		C1F5B0EE3554EF01C27775C8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C2A5D3C74DBE23E6A959EA21 /* LinkKitResources.bundle in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		2195B83923C21811755111B9 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -306,10 +360,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A9AAAC586B30C4FCBC6CDD86 /* AbletonLinkEngine.swift in Sources */,
 				7616F572401584424615FA3A /* AudioActivityDetector.swift in Sources */,
 				4DE16C02A625F9B849D3AE54 /* BackgroundAudioKeeper.swift in Sources */,
 				F2B400E62EF471020D8CAA6C /* BroadcastPickerView.swift in Sources */,
 				1AF72BFA02B211D05B1B7970 /* ContentView.swift in Sources */,
+				F6E805E97B8971FC8D674B9D /* LinkSettingsSheet.swift in Sources */,
 				63330F629DBB97699904741F /* MIDIClockEngine.swift in Sources */,
 				E966C618F5EFAA4C695082CF /* PulseSyncApp.swift in Sources */,
 				8189C70CC0AAEBC99D8EC18D /* PulseSyncConstants.swift in Sources */,
@@ -489,14 +545,23 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Frameworks\"",
+				);
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.renanbrasilio.pulsesync;
 				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "Sources/App/PulseSync-Bridging-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -540,14 +605,23 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Frameworks\"",
+				);
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.renanbrasilio.pulsesync;
 				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "Sources/App/PulseSync-Bridging-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;

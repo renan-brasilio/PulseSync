@@ -19,15 +19,25 @@ public final class PulseSyncViewModel: ObservableObject {
     @Published public var tempoMultiplier: Double = 1.0 // 0.5, 1.0, or 2.0
     @Published public var beatFlash: Bool = false
 
+    public let linkEngine = AbletonLinkEngine(initialBPM: 120.0)
     private var receiver: LocalAudioStateReceiver?
     private let midiEngine = MIDIClockEngine()
     private let backgroundKeeper = BackgroundAudioKeeper()
     private var watchdogTimer: Timer?
     private var lastState: SharedAudioState = .idle
     private var tapTimestamps: [Date] = []
+    private var cancellables = Set<AnyCancellable>()
+
+    @Published public var isLinkEnabled: Bool = false
+    @Published public var isLinkStartStopEnabled: Bool = false
+    @Published public var linkPeerCount: Int = 0
 
     public init() {
         isMIDISourceReady = midiEngine.isReady
+
+        linkEngine.$isEnabled.assign(to: &$isLinkEnabled)
+        linkEngine.$isStartStopSyncEnabled.assign(to: &$isLinkStartStopEnabled)
+        linkEngine.$numPeers.assign(to: &$linkPeerCount)
 
         midiEngine.onBeat = { [weak self] in
             Task { @MainActor in
@@ -91,6 +101,7 @@ public final class PulseSyncViewModel: ObservableObject {
             let scaled = clampBPM(detectedBPM * tempoMultiplier)
             if abs(scaled - activeBPM) >= 0.5 {
                 activeBPM = scaled
+                linkEngine.setTempo(activeBPM)
                 if isMIDIRunning {
                     midiEngine.setBPM(activeBPM)
                 }
@@ -101,11 +112,13 @@ public final class PulseSyncViewModel: ObservableObject {
             if !isMIDIRunning {
                 isMIDIRunning = true
                 midiEngine.start(bpm: activeBPM)
+                linkEngine.setIsPlaying(true, bpm: activeBPM)
             }
         } else {
             if isMIDIRunning {
                 isMIDIRunning = false
                 midiEngine.stop()
+                linkEngine.setIsPlaying(false)
             }
         }
     }
@@ -118,9 +131,11 @@ public final class PulseSyncViewModel: ObservableObject {
             backgroundKeeper.start()
             isMIDIRunning = true
             midiEngine.start(bpm: activeBPM)
+            linkEngine.setIsPlaying(true, bpm: activeBPM)
         } else {
             isMIDIRunning = false
             midiEngine.stop()
+            linkEngine.setIsPlaying(false)
             applySharedState(lastState)
         }
     }
@@ -128,6 +143,7 @@ public final class PulseSyncViewModel: ObservableObject {
     public func nudgeBPM(by delta: Double) {
         isBPMLocked = true
         activeBPM = clampBPM((activeBPM + delta).rounded())
+        linkEngine.setTempo(activeBPM)
         if isMIDIRunning {
             midiEngine.setBPM(activeBPM)
         }
@@ -140,6 +156,7 @@ public final class PulseSyncViewModel: ObservableObject {
             tempoMultiplier = max(0.5, tempoMultiplier / 2.0)
             activeBPM = clampBPM(detectedBPM * tempoMultiplier)
         }
+        linkEngine.setTempo(activeBPM)
         if isMIDIRunning {
             midiEngine.setBPM(activeBPM)
         }
@@ -152,6 +169,7 @@ public final class PulseSyncViewModel: ObservableObject {
             tempoMultiplier = min(2.0, tempoMultiplier * 2.0)
             activeBPM = clampBPM(detectedBPM * tempoMultiplier)
         }
+        linkEngine.setTempo(activeBPM)
         if isMIDIRunning {
             midiEngine.setBPM(activeBPM)
         }
@@ -185,6 +203,7 @@ public final class PulseSyncViewModel: ObservableObject {
 
         isBPMLocked = true
         activeBPM = clampBPM((60.0 / average).rounded())
+        linkEngine.setTempo(activeBPM)
         if isMIDIRunning {
             midiEngine.setBPM(activeBPM)
         }

@@ -23,13 +23,20 @@ targets:
     sources:
       - path: Sources/App
       - path: Sources/Shared
+      - path: Frameworks/LinkKitResources.bundle
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.renanbrasilio.pulsesync
         INFOPLIST_FILE: Sources/App/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/App/PulseSync-Bridging-Header.h
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-lc++"
     dependencies:
+      - framework: Frameworks/LinkKit.xcframework
+        embed: false
       - target: PulseSyncBroadcast
         embed: true
         codeSign: true

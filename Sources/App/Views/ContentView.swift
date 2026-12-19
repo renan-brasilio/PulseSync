@@ -3,6 +3,7 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var viewModel = PulseSyncViewModel()
     @State private var showSetupGuide = false
+    @State private var showLinkSettings = false
 
     var body: some View {
         NavigationStack {
@@ -42,6 +43,11 @@ struct ContentView: View {
             .sheet(isPresented: $showSetupGuide) {
                 SetupGuideView()
             }
+            .sheet(isPresented: $showLinkSettings, onDismiss: {
+                viewModel.linkEngine.refreshStatus()
+            }) {
+                LinkSettingsSheet(linkRef: viewModel.linkEngine.linkRef)
+            }
         }
         .preferredColorScheme(.dark)
     }
@@ -50,10 +56,23 @@ struct ContentView: View {
 
     private var statusBar: some View {
         HStack(spacing: 10) {
-            statusPill(
-                label: viewModel.isMIDISourceReady ? "MIDI Ready" : "MIDI Off",
-                color: viewModel.isMIDISourceReady ? .green : .red
-            )
+            Button {
+                showLinkSettings = true
+            } label: {
+                let linkLabel: String = {
+                    if !viewModel.isLinkEnabled { return "Link Off" }
+                    if viewModel.linkPeerCount > 0 {
+                        return "Link · \(viewModel.linkPeerCount)"
+                    }
+                    return "Link On"
+                }()
+                let linkColor: Color = {
+                    if !viewModel.isLinkEnabled { return .red }
+                    return viewModel.linkPeerCount > 0 ? .green : .yellow
+                }()
+                statusPill(label: linkLabel, color: linkColor)
+            }
+            .buttonStyle(.plain)
 
             statusPill(
                 label: viewModel.isBroadcastActive ? "Audio Sync On" : "Audio Sync Off",

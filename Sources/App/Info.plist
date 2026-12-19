@@ -20,6 +20,10 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ABLLinkStartStopSyncSupported</key>
+	<true/>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>PulseSync uses Ableton Link over the local network to sync tempo and start/stop with The Metronome by Soundbrenner.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>
