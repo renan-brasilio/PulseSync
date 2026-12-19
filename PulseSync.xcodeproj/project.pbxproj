@@ -1,0 +1,606 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		13F1791C2116DFFE56288D9A /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29D805EDE57CDE94D7DBCDB8 /* SampleHandler.swift */; };
+		1AF72BFA02B211D05B1B7970 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 347A527DE81C1E8A76BAD5AF /* ContentView.swift */; };
+		2425183A0576436405320FE4 /* SetupGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6376F1D1F82631675157A8BA /* SetupGuideView.swift */; };
+		3804B0B99318EFC73B406ABE /* SharedAudioState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C7EC2036A93E9CD0D3BAAA /* SharedAudioState.swift */; };
+		4DE16C02A625F9B849D3AE54 /* BackgroundAudioKeeper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 301438AE88FC44929AD37D00 /* BackgroundAudioKeeper.swift */; };
+		609FDBAF7E9B0478DCA4455F /* TempoEstimatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D044FD4030B67D808F21B2E /* TempoEstimatorTests.swift */; };
+		63330F629DBB97699904741F /* MIDIClockEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69281D0BA5AE70AF8F1C28FF /* MIDIClockEngine.swift */; };
+		6ACEDDE2B80778C213A41520 /* SharedAudioState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C7EC2036A93E9CD0D3BAAA /* SharedAudioState.swift */; };
+		7616F572401584424615FA3A /* AudioActivityDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = E835AA0DB9D575C36EE3CA76 /* AudioActivityDetector.swift */; };
+		7709B2BAB363DEA7480C1401 /* PulseSyncBroadcast.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0265B9A3BC4BCB17257FD384 /* PulseSyncBroadcast.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		8189C70CC0AAEBC99D8EC18D /* PulseSyncConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56AB940D87681238FBB7C661 /* PulseSyncConstants.swift */; };
+		84A3539FFD7B9CD9010842DB /* AudioActivityDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEE24EECD22C4808408913D /* AudioActivityDetectorTests.swift */; };
+		9C739A7BC04BCEC661837556 /* PulseSyncConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56AB940D87681238FBB7C661 /* PulseSyncConstants.swift */; };
+		A7F5CDE612140CC9A6D584CC /* TempoEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D531E5318A33500B2C41B6DA /* TempoEstimator.swift */; };
+		AB92F272954D8061819BD982 /* TempoEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D531E5318A33500B2C41B6DA /* TempoEstimator.swift */; };
+		B7B6B35AB3F5934B44BAC533 /* AudioActivityDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = E835AA0DB9D575C36EE3CA76 /* AudioActivityDetector.swift */; };
+		B8D21A61132BE1DFFD6ECC8A /* PulseSyncViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B09C5D6A0C338BA7CAADE95 /* PulseSyncViewModel.swift */; };
+		E966C618F5EFAA4C695082CF /* PulseSyncApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE75A9F9F43DC091E51C0DB3 /* PulseSyncApp.swift */; };
+		F2B400E62EF471020D8CAA6C /* BroadcastPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23F753357D0C20DF7F280451 /* BroadcastPickerView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3333FD8E8C5785F130EE671E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E2BF9E2D6E8168E167D1CD6A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 74A632CD8C212B439FE6C72F;
+			remoteInfo = PulseSync;
+		};
+		485D262BC0243AC04564B71D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E2BF9E2D6E8168E167D1CD6A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7AE3BEB56C450274CEF6F849;
+			remoteInfo = PulseSyncBroadcast;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F567AFB394125B89B9576FD7 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7709B2BAB363DEA7480C1401 /* PulseSyncBroadcast.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0265B9A3BC4BCB17257FD384 /* PulseSyncBroadcast.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PulseSyncBroadcast.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		0B09C5D6A0C338BA7CAADE95 /* PulseSyncViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulseSyncViewModel.swift; sourceTree = "<group>"; };
+		18B47956AD37241CB233C907 /* PulseSyncTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PulseSyncTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1D044FD4030B67D808F21B2E /* TempoEstimatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempoEstimatorTests.swift; sourceTree = "<group>"; };
+		23F753357D0C20DF7F280451 /* BroadcastPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BroadcastPickerView.swift; sourceTree = "<group>"; };
+		272332CE8632EF18B7CB56A4 /* PulseSync.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PulseSync.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		29D805EDE57CDE94D7DBCDB8 /* SampleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleHandler.swift; sourceTree = "<group>"; };
+		301438AE88FC44929AD37D00 /* BackgroundAudioKeeper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundAudioKeeper.swift; sourceTree = "<group>"; };
+		347A527DE81C1E8A76BAD5AF /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		56AB940D87681238FBB7C661 /* PulseSyncConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulseSyncConstants.swift; sourceTree = "<group>"; };
+		6376F1D1F82631675157A8BA /* SetupGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupGuideView.swift; sourceTree = "<group>"; };
+		69281D0BA5AE70AF8F1C28FF /* MIDIClockEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIDIClockEngine.swift; sourceTree = "<group>"; };
+		83A8D99AFC37EC2C2F641400 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		88AE2AE1A5F310BCCCB547A5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8D713939F5E3EE133A2E741A /* PulseSyncBroadcast.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PulseSyncBroadcast.entitlements; sourceTree = "<group>"; };
+		B8C7EC2036A93E9CD0D3BAAA /* SharedAudioState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedAudioState.swift; sourceTree = "<group>"; };
+		D531E5318A33500B2C41B6DA /* TempoEstimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempoEstimator.swift; sourceTree = "<group>"; };
+		DEEE24EECD22C4808408913D /* AudioActivityDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioActivityDetectorTests.swift; sourceTree = "<group>"; };
+		E835AA0DB9D575C36EE3CA76 /* AudioActivityDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioActivityDetector.swift; sourceTree = "<group>"; };
+		EA58794B1287B72CD11993CC /* PulseSync.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PulseSync.entitlements; sourceTree = "<group>"; };
+		FE75A9F9F43DC091E51C0DB3 /* PulseSyncApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulseSyncApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		00E63086FD5FFAB33AF236C0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				272332CE8632EF18B7CB56A4 /* PulseSync.app */,
+				0265B9A3BC4BCB17257FD384 /* PulseSyncBroadcast.appex */,
+				18B47956AD37241CB233C907 /* PulseSyncTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		00F3B09290551A6BFB3AD4DD /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				59E16E08AF4D1175E9EC9310 /* PulseSyncTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		2F65ABB4575D233EAB371C10 /* BroadcastExtension */ = {
+			isa = PBXGroup;
+			children = (
+				83A8D99AFC37EC2C2F641400 /* Info.plist */,
+				8D713939F5E3EE133A2E741A /* PulseSyncBroadcast.entitlements */,
+				29D805EDE57CDE94D7DBCDB8 /* SampleHandler.swift */,
+			);
+			path = BroadcastExtension;
+			sourceTree = "<group>";
+		};
+		59E16E08AF4D1175E9EC9310 /* PulseSyncTests */ = {
+			isa = PBXGroup;
+			children = (
+				DEEE24EECD22C4808408913D /* AudioActivityDetectorTests.swift */,
+				1D044FD4030B67D808F21B2E /* TempoEstimatorTests.swift */,
+			);
+			path = PulseSyncTests;
+			sourceTree = "<group>";
+		};
+		648B9792A629F305D0CA2945 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				91F0CE0EA7C5BB8CEE2B33AB /* App */,
+				2F65ABB4575D233EAB371C10 /* BroadcastExtension */,
+				D149DB653AC19DB0C7170AC7 /* Shared */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		91F0CE0EA7C5BB8CEE2B33AB /* App */ = {
+			isa = PBXGroup;
+			children = (
+				88AE2AE1A5F310BCCCB547A5 /* Info.plist */,
+				EA58794B1287B72CD11993CC /* PulseSync.entitlements */,
+				FE75A9F9F43DC091E51C0DB3 /* PulseSyncApp.swift */,
+				E0715D59D81DBF0C2F99A837 /* Services */,
+				C3A028FB03820E85341FCB09 /* Views */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		C3A028FB03820E85341FCB09 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				23F753357D0C20DF7F280451 /* BroadcastPickerView.swift */,
+				347A527DE81C1E8A76BAD5AF /* ContentView.swift */,
+				6376F1D1F82631675157A8BA /* SetupGuideView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		CC67F18672B4D26336B64B52 = {
+			isa = PBXGroup;
+			children = (
+				648B9792A629F305D0CA2945 /* Sources */,
+				00F3B09290551A6BFB3AD4DD /* Tests */,
+				00E63086FD5FFAB33AF236C0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D149DB653AC19DB0C7170AC7 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				E835AA0DB9D575C36EE3CA76 /* AudioActivityDetector.swift */,
+				56AB940D87681238FBB7C661 /* PulseSyncConstants.swift */,
+				B8C7EC2036A93E9CD0D3BAAA /* SharedAudioState.swift */,
+				D531E5318A33500B2C41B6DA /* TempoEstimator.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		E0715D59D81DBF0C2F99A837 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				301438AE88FC44929AD37D00 /* BackgroundAudioKeeper.swift */,
+				69281D0BA5AE70AF8F1C28FF /* MIDIClockEngine.swift */,
+				0B09C5D6A0C338BA7CAADE95 /* PulseSyncViewModel.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		74A632CD8C212B439FE6C72F /* PulseSync */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9F17EBBD014391EE0D09764A /* Build configuration list for PBXNativeTarget "PulseSync" */;
+			buildPhases = (
+				EEAF4C435B4FB6042E537328 /* Sources */,
+				F567AFB394125B89B9576FD7 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				48A1AC381A0DC3A5FBC22F9B /* PBXTargetDependency */,
+			);
+			name = PulseSync;
+			packageProductDependencies = (
+			);
+			productName = PulseSync;
+			productReference = 272332CE8632EF18B7CB56A4 /* PulseSync.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7AE3BEB56C450274CEF6F849 /* PulseSyncBroadcast */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D0DC8A6C7BBA722921801138 /* Build configuration list for PBXNativeTarget "PulseSyncBroadcast" */;
+			buildPhases = (
+				2195B83923C21811755111B9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PulseSyncBroadcast;
+			packageProductDependencies = (
+			);
+			productName = PulseSyncBroadcast;
+			productReference = 0265B9A3BC4BCB17257FD384 /* PulseSyncBroadcast.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		7F7A30E48FF5737F72E23B35 /* PulseSyncTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4D46B185C924CDA948E8716C /* Build configuration list for PBXNativeTarget "PulseSyncTests" */;
+			buildPhases = (
+				81FBBCF407FF27A002BCE496 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B8C4DEABE0BC94A51E6DF4D5 /* PBXTargetDependency */,
+			);
+			name = PulseSyncTests;
+			packageProductDependencies = (
+			);
+			productName = PulseSyncTests;
+			productReference = 18B47956AD37241CB233C907 /* PulseSyncTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E2BF9E2D6E8168E167D1CD6A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 70069596108D9300FF54596C /* Build configuration list for PBXProject "PulseSync" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = CC67F18672B4D26336B64B52;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 00E63086FD5FFAB33AF236C0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				74A632CD8C212B439FE6C72F /* PulseSync */,
+				7AE3BEB56C450274CEF6F849 /* PulseSyncBroadcast */,
+				7F7A30E48FF5737F72E23B35 /* PulseSyncTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2195B83923C21811755111B9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B7B6B35AB3F5934B44BAC533 /* AudioActivityDetector.swift in Sources */,
+				9C739A7BC04BCEC661837556 /* PulseSyncConstants.swift in Sources */,
+				13F1791C2116DFFE56288D9A /* SampleHandler.swift in Sources */,
+				3804B0B99318EFC73B406ABE /* SharedAudioState.swift in Sources */,
+				AB92F272954D8061819BD982 /* TempoEstimator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		81FBBCF407FF27A002BCE496 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				84A3539FFD7B9CD9010842DB /* AudioActivityDetectorTests.swift in Sources */,
+				609FDBAF7E9B0478DCA4455F /* TempoEstimatorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EEAF4C435B4FB6042E537328 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7616F572401584424615FA3A /* AudioActivityDetector.swift in Sources */,
+				4DE16C02A625F9B849D3AE54 /* BackgroundAudioKeeper.swift in Sources */,
+				F2B400E62EF471020D8CAA6C /* BroadcastPickerView.swift in Sources */,
+				1AF72BFA02B211D05B1B7970 /* ContentView.swift in Sources */,
+				63330F629DBB97699904741F /* MIDIClockEngine.swift in Sources */,
+				E966C618F5EFAA4C695082CF /* PulseSyncApp.swift in Sources */,
+				8189C70CC0AAEBC99D8EC18D /* PulseSyncConstants.swift in Sources */,
+				B8D21A61132BE1DFFD6ECC8A /* PulseSyncViewModel.swift in Sources */,
+				2425183A0576436405320FE4 /* SetupGuideView.swift in Sources */,
+				6ACEDDE2B80778C213A41520 /* SharedAudioState.swift in Sources */,
+				A7F5CDE612140CC9A6D584CC /* TempoEstimator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		48A1AC381A0DC3A5FBC22F9B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7AE3BEB56C450274CEF6F849 /* PulseSyncBroadcast */;
+			targetProxy = 485D262BC0243AC04564B71D /* PBXContainerItemProxy */;
+		};
+		B8C4DEABE0BC94A51E6DF4D5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 74A632CD8C212B439FE6C72F /* PulseSync */;
+			targetProxy = 3333FD8E8C5785F130EE671E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0138169CF5C803B7E1C271BB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pulsesync.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PulseSync.app/PulseSync";
+			};
+			name = Debug;
+		};
+		687C1611AA1949490576E3FE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		79196E8B50C8872CE0E58743 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8E6C5FB67FAD6E9827D36060 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Sources/App/PulseSync.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sources/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pulsesync.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		90022922C156643573B9EBBE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Sources/BroadcastExtension/PulseSyncBroadcast.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sources/BroadcastExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pulsesync.app.broadcast;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AD22FE7C39A53352B59864E2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Sources/BroadcastExtension/PulseSyncBroadcast.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sources/BroadcastExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pulsesync.app.broadcast;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E1B977A167F4E06C40300933 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Sources/App/PulseSync.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sources/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pulsesync.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F02DADCDEE6FC983B29734C4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pulsesync.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PulseSync.app/PulseSync";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4D46B185C924CDA948E8716C /* Build configuration list for PBXNativeTarget "PulseSyncTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0138169CF5C803B7E1C271BB /* Debug */,
+				F02DADCDEE6FC983B29734C4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		70069596108D9300FF54596C /* Build configuration list for PBXProject "PulseSync" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				79196E8B50C8872CE0E58743 /* Debug */,
+				687C1611AA1949490576E3FE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9F17EBBD014391EE0D09764A /* Build configuration list for PBXNativeTarget "PulseSync" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1B977A167F4E06C40300933 /* Debug */,
+				8E6C5FB67FAD6E9827D36060 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D0DC8A6C7BBA722921801138 /* Build configuration list for PBXNativeTarget "PulseSyncBroadcast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90022922C156643573B9EBBE /* Debug */,
+				AD22FE7C39A53352B59864E2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E2BF9E2D6E8168E167D1CD6A /* Project object */;
+}
